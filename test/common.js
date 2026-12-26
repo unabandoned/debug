@@ -1,7 +1,6 @@
-/* eslint-env mocha */
-
+const {describe, it} = require('node:test');
 const assert = require('assert');
-const debug = require('./src');
+const debug = require('../src');
 
 describe('debug', () => {
 	it('passes a basic sanity check', () => {
