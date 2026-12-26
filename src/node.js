@@ -29,7 +29,9 @@ exports.colors = [6, 2, 3, 4, 5, 1];
 try {
 	// Optional dependency (as in, doesn't need to be installed, NOT like optionalDependencies in package.json)
 	// eslint-disable-next-line import/no-extraneous-dependencies
-	const supportsColor = require('supports-color');
+	const supportsColorModule = require('supports-color');
+	// Since version 9 it is an ES module, with everything on the default export
+	const supportsColor = supportsColorModule.default || supportsColorModule;
 
 	if (supportsColor && (supportsColor.stderr || supportsColor).level >= 2) {
 		exports.colors = [

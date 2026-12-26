@@ -1,0 +1,25 @@
+schema: 1
+
+package: "@unabandoned/debug"
+
+upstream:
+  repo: debug-js/debug
+  reason: "no npm release since 4.4.3 in September 2025"
+
+summary: >-
+  Debug logging that is switched on by namespace, for Node.js and browsers.
+
+why-forked: >-
+  @unabandoned/send logs through it, and upstream had gone a year without a release.
+  The fork declares supports-color as the optional peer it always was, reads
+  supports-color 9 and later correctly, and tests the Node and browser builds on
+  node:test instead of an outdated Karma setup.
+
+used-by:
+  - consumer: "@unabandoned/send"
+    purpose: >-
+      logs what it does with each request when DEBUG is set
+
+status: active
+
+tags: [debug, log, logging]
